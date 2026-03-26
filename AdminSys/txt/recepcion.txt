@@ -1,0 +1,1743 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="recep_mat.aspx.cs" Inherits="aspx_recep_mat" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <% archivo_css(); %>
+
+    <link rel="stylesheet" href="../css/jquery200-ui.css" />
+<style>
+
+    /*.elqr{
+        cursor:pointer;
+        z-index:100;
+    }*/
+
+    #combo1{
+        z-index:100;
+    }
+
+    .fechapicker {
+        background-color: rgba(8,117,1,0.8);
+        border-radius: 12px;
+        border: 0;
+        box-sizing: border-box;
+        color: #fff;
+        font-size: 18px;        
+        outline: 0;
+        padding: 4px 20px 0;
+        width: 100%;
+        height: 50px;
+    }
+
+    .fechapicker::placeholder {
+        color: #fff;
+        opacity: 0.7; /* Firefox */
+    }
+
+
+    /*==================================================================*/
+
+    
+        .espacio{
+            width:10px;
+        }
+                
+        .factfondo {
+            background-color: rgba(0,0,0,0.2);            
+        }
+
+        .artfondo {
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .elid {
+            background-color: #026825;
+            border-top-left-radius: 6px;
+            border-bottom-left-radius: 6px;
+        }
+
+        .elcolor {
+            color: #00bc1f;
+            font-size: 16px;
+        }
+
+        .c0 {
+            text-align: right;
+        }
+
+        .c1 {
+            /*factura*/
+            width:120px;
+            text-align: left;
+        }
+
+        .c2 {
+            text-align: right;
+        }
+
+        .c3 {
+            /*fecha factura*/
+            width:120px;
+            text-align: left;
+        }
+
+        .c4 {
+            text-align: right;
+        }
+
+        .c5 {
+            /*no. d solicitud*/
+            text-align: left;
+        }
+
+        .c6 {
+            text-align: right;
+        }
+
+        .c7 {
+            /*orden de compra*/
+            width:110px;
+            text-align: left;
+        }
+
+        .c8 {
+            text-align: right;
+        }
+
+        .c9 {
+            /*enviar a*/
+            width:120px;
+            text-align: left;
+        }
+
+        .c10 {
+            text-align: right;
+        }
+
+        .c11 {
+            text-align: left;
+        }
+
+        .r0 {
+            text-align: right;
+        }
+
+        .r1 {
+            text-align: left;
+        }
+
+        .r2 {
+            text-align: right;
+        }
+
+        .r3 {
+            text-align: left;
+        }
+
+        .r4 {
+            text-align: right;
+        }
+
+        .r5 {
+            text-align: left;
+        }
+
+        .r6 {
+            text-align: right;
+        }
+
+        .r7 {
+            text-align: left;
+        }
+
+        .r8 {
+            text-align: right;
+        }
+
+        .r9 {
+            text-align: left;
+        }
+
+        .r10 {
+            text-align: right;
+        }
+
+        .r11 {
+            text-align: left;
+        }
+
+        .cola {
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+
+
+
+
+
+</style>
+
+  <script type="text/javascript" src="../js/jquery-3.6.0.js"></script>
+   <!-- <script type="text/javascript" src="../js/jquery-1.11.3.min.js"></script>
+   <script type="text/javascript" src="../js/jquery.min.js"></script>   -->
+    <script type="text/javascript" src="../js/jquery100-ui.js"></script>
+    <script type="text/javascript">
+
+        <% show_facebook2(); %>
+
+        var x;
+        x = $(document);
+        x.ready(def_eventos);
+
+        function def_eventos() {
+            if ($("#cmd").val() == "nada") {
+                $("#lacaja").hide();
+                $("#lacaja2").hide();
+            }
+
+            if ($("#cmd").val() == "") {
+                $("#lacaja").show();
+                $("#lacaja2").hide();
+            }
+
+            $(".elqr").click(function () {
+                //alert($(this).attr("src"));
+                $("#imagen").attr("src", $(this).attr("src"));
+            });
+
+
+            //alert($("#categotitle").text() + " - " + $("#productotitle").text() + " - " + $("#ubititle").text());
+            $("#hcategoria").val($("#categotitle").text());
+            $("#hproducto").val($("#productotitle").text());
+            $("#hubicacion").val($("#ubititle").text());
+
+            $("#catego li").click(cambiarcombo);
+
+            $("#producto li").click(function () { $("#hproducto").val($(this).attr("id")); $("#productotitle").text($(this).attr("id")); });
+
+            $("#elubi li").click(function () { $("#hubicacion").val($(this).attr("id")); $("#ubititle").text($(this).attr("id")); });
+
+            $(".fechapicker").datepicker({
+                changeMonth: true,
+                changeYear: true,
+                dateFormat: 'dd/mm/yy'
+            });
+
+        }
+
+
+        function cambiarcombo () {
+            var catego, i, entro = true;
+
+            $("#hcategoria").val($(this).attr("id"));
+            $("#categotitle").text($(this).attr("id"));
+            $("#producto li").remove();
+            catego = $(this).attr("id");
+
+            for (i = 0; i < inventario.length; i++) {
+                if (catego == inventario[i][0]) {
+                    if (entro) {
+                        $("#productotitle").text(inventario[i][1]);
+                        entro = false;
+                    }
+
+                    $("#producto").append("\n<li id='" + inventario[i][1] + "'>" + inventario[i][1] + "</li>\n");
+                }
+            }
+
+            $("#producto li").click(function () { $("#productotitle").text($(this).attr("id")); });
+        }
+
+
+
+        function nuevo() {
+            $("#boton").hide();
+            $("#lacaja").hide();
+            $("#lacaja2").show();
+            //$("#boton2").attr("value", "Agregar");
+            $("#boton2").text("Agregar");
+            $("#cmd").val("nuevo");
+            $("#tfactura").val("");
+            $("#tfechafactura").val("");
+            $("#tnsolicitud").val("");
+            $("#tocompras").val("");
+            $("#tcantidad").val("");
+            $("#tmarcaprod").val("");
+            $("#tserial").val("");
+            $("#subirarchivo").show();
+            $("#tfactura").focus();
+        }
+
+        function editar(indice) {
+            //alert(indice + " - " + $("#ids").val());
+            //alert($("#ct" + indice + " .c0").text()  + "//" + $("#ct" + indice + " .c1").text());
+            $("#lacaja").hide();
+            $("#lacaja2").show();
+            //$("#boton2").attr("value", "Editar");
+            $("#boton2").text("Editar");
+            $("#tfactura").val($.trim($("#ct" + indice + " .c1").text()));
+            $("#tfechafactura").val($.trim($("#ct" + indice + " .c3").text()));
+            $("#tnsolicitud").val($.trim($("#ct" + indice + " .c5").text()));
+            $("#tocompras").val($.trim($("#ct" + indice + " .c7").text()));            
+            $("#tcantidad").val($.trim($("#ct" + indice + " .r5").text()));
+            $("#tmarcaprod").val($.trim($("#ct" + indice + " .r7").text()));
+            $("#tserial").val($.trim($("#ct" + indice + " .r9").text()));
+            $("#categotitle").text($("#ct" + indice + " .r1").text());
+            $("#hcategoria").val($("#ct" + indice + " .r1").text());
+            $("#productotitle").text($("#ct" + indice + " .r3").text());
+            $("#hproducto").val($("#ct" + indice + " .r3").text());
+            $("#ubititle").text($("#ct" + indice + " .c9").text());
+            $("#hubicacion").val($("#ct" + indice + " .c9").text());
+            $("#subirarchivo").hide();
+            $("#tfactura").focus();            
+            
+            /*$("#tubicacion").val($.trim($("#ct" + cad + " div:nth-child(2)").text().toString()));
+            $("#tubicacion").focus();*/
+        }
+
+        function cancelar() {
+            $("#lacaja").show();
+            $("#lacaja2").hide();
+            $("#tubicacion").val("");
+        }
+
+        function act_boton() {            
+            //switch ($("#boton2").attr("value")) {
+            switch ($("#boton2").text()) {
+                case "Agregar": if (chekeo(true)) { return; } $("#hfotofactura").val($.trim($("#fotofactura").val().split('\\').pop())); $("#cmd").val("nuevo"); break;
+                case "Editar": if (chekeo(false)) { return; } $("#cmd").val("editar"); break;
+            }
+
+            document.forms[0].submit();
+        }
+
+        function chekeo(quien) {
+            if (quien) {
+                if (($.trim($("#tfactura").val()) == "") || ($.trim($("#fotofactura").val()) == "") || ($.trim($("#tfechafactura").val()) == "") || ($.trim($("#tnsolicitud").val()) == "") || ($.trim($("#tocompras").val()) == "") || ($.trim($("#hcategoria").val()) == "") || ($.trim($("#hproducto").val()) == "") || ($.trim($("#tcantidad").val()) == "") || ($.trim($("#tmarcaprod").val()) == "") || ($.trim($("#hubicacion").val()) == "")) { alert("Los campos son requerido."); return true; }
+            }
+            else {
+                if (($.trim($("#tfactura").val()) == "") || ($.trim($("#tfechafactura").val()) == "") || ($.trim($("#tnsolicitud").val()) == "") || ($.trim($("#tocompras").val()) == "") || ($.trim($("#hcategoria").val()) == "") || ($.trim($("#hproducto").val()) == "") || ($.trim($("#tcantidad").val()) == "") || ($.trim($("#tmarcaprod").val()) == "") || ($.trim($("#hubicacion").val()) == "")) { alert("Los campos son requerido."); return true; }
+            }
+
+            /*if ($.trim($("#temail").val()) != "") {
+                if (!email_val($.trim($("#temail").val()))) { alert("Correo no válido."); return true; }
+            }*/
+
+            if (chk_int($.trim($("#tcantidad").val()))) { alert("Cantidad:sólo numero entero."); return true; }
+
+            return false;
+        }
+
+        function email_val(correo) {
+            var regex = /^([a-zA-Z0-9_\.\-\+])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+            return regex.test(correo);
+        }
+
+        function chk_int(valor) {
+            var n, num;
+            for (n = 0; n < valor.length; n++) {
+                num = valor.charCodeAt(n);
+                if (!((num > 47) && (num < 58))) return true;
+            }
+
+            return false;
+        }
+
+        function cambiar() {            
+            var file = $('#fotofactura')[0].files[0];
+
+            if (file) {
+                //alert(file.name);
+                //NO JALÓ $('.cosme').append("<img src='../img/flechaarriba.png' width='35' height='40' />&nbsp;");
+                $('.cosme').text(file.name);
+            }
+        }
+
+
+    </script>
+    <title></title>
+</head>
+<body>
+<form id="form1" runat="server">
+<asp:HiddenField ID="cmd" runat="server" />
+<asp:HiddenField ID="ids" runat="server" />
+<asp:HiddenField ID="hcategoria" runat="server" />
+<asp:HiddenField ID="hproducto" runat="server" />
+<asp:HiddenField ID="hubicacion" runat="server" />
+<asp:HiddenField ID="hfotofactura" runat="server" />
+    
+
+
+    <div class="popup" id="popup">
+  <div class="popup-inner">
+    
+      <img id="imagen" src="" />
+    
+    <a class="popup__close" href="#">X</a>
+  </div>
+</div>
+
+
+        
+
+<asp:Panel ID="lacaja" runat="server">
+<asp:Panel ID="pan3" runat="server">
+<asp:Panel ID="tablon" runat="server"></asp:Panel>
+</asp:Panel>
+</asp:Panel>
+
+
+
+<center>
+<asp:Panel ID="lacaja2" runat="server">
+<asp:Panel ID="snuevo" runat="server">
+    <asp:Label ID="laberror" runat="server" />
+
+
+    <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+            <th align="center"><img height="40" src="../img/facturatitle.png" /></th>
+            <th></th>
+            <th align="center"><img height="40" src="../img/artititle.png" /></th>
+        </tr>
+        <tr>
+            <td colspan="3"><hr /></td>
+        </tr>
+        <tr valign="top">
+            <td>
+                <div class="input-container ic1">
+                    <asp:TextBox ID="tfactura" CssClass="input" runat="server" placeholder=" " MaxLength="50"></asp:TextBox>
+                    <div class="cut"></div>
+                    <label for="tfactura" class="placeholder">Factura</label>
+                </div>
+                <br />
+                <br />
+                <br />
+                <div id="subirarchivo">
+                <label for="fotofactura" class="cosme">
+                    <img src="../img/flechaarriba.png" width="35" height="40" />&nbsp; Foto Factura
+                </label>
+                <asp:FileUpload ID="fotofactura" onchange="cambiar()" runat="server" />
+                </div>
+                <br />
+                <br />
+                <br />
+                <asp:TextBox ID="tfechafactura" CssClass="fechapicker" runat="server" placeholder="Fecha Factura" autocomplete="off"></asp:TextBox>
+                <br />
+                <div class="input-container ic2">
+                    <asp:TextBox ID="tnsolicitud" CssClass="input" runat="server" placeholder=" " MaxLength="50"></asp:TextBox>
+                    <div class="cut"></div>
+                    <label for="tnsolicitud" class="placeholder"># de Solicitud</label>
+                </div>
+                <div class="input-container ic2">
+                    <asp:TextBox ID="tocompras" CssClass="input" runat="server" placeholder=" " MaxLength="50"></asp:TextBox>
+                    <div class="cut cut-long"></div>
+                    <label for="tocompras" class="placeholder">Ord. de Compras</label>
+                </div>
+            </td>
+            <td width="100"></td>
+            <td align="center">
+                <asp:Panel ID="combosinventario" runat="server"></asp:Panel>
+                <div class="input-container ic2">                    
+                    <asp:TextBox ID="tcantidad" CssClass="input" runat="server" placeholder=" " MaxLength="6"></asp:TextBox>
+                    <div class="cut"></div>
+                    <label for="tcantidad" class="placeholder">Cantidad</label>
+                </div>
+                <div class="input-container ic2">
+                    <asp:TextBox ID="tmarcaprod" CssClass="input" runat="server" placeholder=" " MaxLength="100"></asp:TextBox>
+                    <div class="cut cut-long"></div>
+                    <label for="tmarcaprod" class="placeholder">Marca del Producto</label>
+                </div>
+                <div class="input-container ic2">
+                    <asp:TextBox ID="tserial" CssClass="input" runat="server" placeholder=" " MaxLength="80"></asp:TextBox>
+                    <div class="cut"></div>
+                    <label for="tserial" class="placeholder">Serial</label>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"><asp:Panel ID="comboubi" runat="server"></asp:Panel></td>
+        </tr>
+    </table>
+
+
+</asp:Panel>
+    <br /><br /><br /><br />
+    <center>
+        <button id="boton2" type="button" class="btn btn-primary btn-ghost" onclick="act_boton();"></button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="button" class="btn btn-primary btn-ghost" onclick="cancelar();">Cancelar</button>
+    </center>
+</asp:Panel>
+</center>
+
+</form>
+
+
+
+
+
+
+    <script id="rendered-js">
+
+        var quien = "", togg = false;
+
+        $(function () {
+            $('.toggle').click(function (e) {
+                e.preventDefault();
+                $(this).closest('.category').siblings().removeClass('active');
+                $(this).closest('.category').toggleClass('active');
+
+                if (quien == "") {
+                    quien = $(this).attr("id");
+                    togg = true;
+                    $("#c" + $(this).attr("id")).css('background-color', 'rgba(0, 255, 0, 0.4)');
+                    $("#img" + quien).attr("src", "../img/fle10.png");
+                }
+                else if (quien == $(this).attr("id")) {
+                    $("#img" + quien).attr("src", "../img/fle9.png");
+                    quien = "";
+                    togg = false;
+                    $("#c" + $(this).attr("id")).css('background-color', 'rgba(0, 255, 0, 0.2)');
+                }
+                else {
+                    $("#c" + quien).css('background-color', 'rgba(0, 255, 0, 0.2)');
+                    $("#img" + quien).attr("src", "../img/fle9.png");
+                    quien = $(this).attr("id");
+                    togg = true;
+                    $("#c" + $(this).attr("id")).css('background-color', 'rgba(0, 255, 0, 0.4)');
+                    $("#img" + quien).attr("src", "../img/fle10.png");
+                }
+            });
+
+            $("[id^='new']").click(function (e) {
+                nuevo();
+            });
+
+            $("[id^='edition']").click(function (e) {
+                $("#ids").val($(this).attr("id").substring(7));
+                editar($(this).attr("alt"));
+
+            });
+
+            $("[id^='delete']").click(function (e) {
+                $("#ids").val($(this).attr("id").substring(6));
+                $("#cmd").val("borrar");
+                document.forms[0].submit();
+            });
+
+            /*********************************************************/
+
+            $('.dropdown').click(function () {
+                $(this).attr('tabindex', 1).focus();
+                $(this).toggleClass('active');
+                $(this).find('.dropdown-menu').slideToggle(300);
+            });
+            $('.dropdown').focusout(function () {
+                $(this).removeClass('active');
+                $(this).find('.dropdown-menu').slideUp(300);
+            });
+
+
+            /*$('.dropdown .dropdown-menu li').click(function () {
+                $(this).parents('.dropdown').find('span').text($(this).text());
+                //$(this).parents('.dropdown').find('input').attr('value', $(this).attr('id'));
+                $("#opcion").val($(this).attr('id'));
+            });
+
+            $('.dropdown-menu li').click(function () {
+                var input = '<strong>' + $(this).parents('.dropdown').find('input').val() + '</strong>',
+                    msg = '<span class="msg">Hidden input value: ';
+                $('.msg').html(msg + input + '</span>');
+            });*/
+
+        });
+    </script>
+
+
+
+</body>
+</html>
+
+
+
+
+=====================================================================================================
+
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Text.RegularExpressions;
+using System.Data;
+using System.Data.SqlClient;
+using intra_library;
+using System.ServiceModel.Security;
+using Gma.QrCodeNet.Encoding;
+using Gma.QrCodeNet.Encoding.Windows.Render;
+using System.Drawing;
+using System.IO;
+using System.Drawing.Imaging;
+using System.Net.Mail;
+using System.Net;
+using System.Text;
+using Microsoft.SqlServer.Server;
+using System.Activities.Expressions;
+using System.Activities.Statements;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
+
+public partial class aspx_recep_mat : System.Web.UI.Page
+{
+    DataTable dt1;
+    funciones obj;
+    string error;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (Page.IsPostBack)
+        {
+            try
+            {
+                if (cmd.Value == "nuevo") nuevo();
+                if (cmd.Value == "editar") editar();
+                if (cmd.Value == "borrar") borrar();
+                if (!laberror.Visible)
+                {
+                    cmd.Value = "";
+                    llena_datos();
+                }
+            }
+            catch (Exception er)
+            {
+                Response.Write(er.ToString());
+            }
+        }
+        else
+        {
+            llena_datos();
+        }
+    }
+
+    protected void archivo_css()
+    {
+        Response.Write("<link rel='stylesheet' href='../css/estilorecepcion.css?t=" + DateTime.Now.Ticks + "' media='screen' />\n");
+        Response.Write("<link rel='stylesheet' href='../css/aqua2.min.css?t=" + DateTime.Now.Ticks + "' media='screen' />\n");
+        //Response.Write("<link rel='stylesheet' href='../css/estilorecepcion.css' media='screen' />");
+    }
+
+    protected void llena_datos()
+    {
+        obj = new funciones();
+        try
+        {
+            int i;
+            string cad = "";
+                        
+            if (show_facebook())
+            {
+                cad = "\n<div class='nano'>\n";
+
+                for (i = 0; i < dt1.Rows.Count; i++)
+                {
+                    cad += "<div id='ct" + i + "' class='category'>\n";
+                    cad += "<div class='statistic-wrap'>\n";
+                    cad += "<div class='statistic'>\n";
+
+
+                    cad += "<table border='0' cellspacing='0' cellpadding='3' style='border-collapse:collapse;'>\n";
+                    cad += "<tr class='factfondo'>\n";
+                    cad += "<td rowspan='2' class='elid'>" + dt1.Rows[i][0] + "</td>\n";
+                    cad += "<td><img height='35' width='120' src='../img/facturatitle.png' /></td>\n";
+                    cad += "<td class='c0 elcolor'>Factura:</td>\n";
+                    cad += "<td class='c1'>" + dt1.Rows[i][1] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='c2 elcolor'>Fecha Factura:</td>\n";
+                    cad += "<td class='c3'>" + dt1.Rows[i][3] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='c4 elcolor'># de Solicitud:</td>\n";
+                    cad += "<td class='c5'>" + dt1.Rows[i][4] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='c6 elcolor'>Orden de Compra:</td>\n";
+                    cad += "<td class='c7'>" + dt1.Rows[i][5] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='c8 elcolor'>Enviar a:</td>\n";
+                    cad += "<td class='c9'>" + dt1.Rows[i][11] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='c10 elcolor'>Fecha:</td>\n";
+                    cad += "<td class='c11'>" + dt1.Rows[i][13] + "</td>\n";
+                    cad += "<td rowspan='2'><a class='button' href='#popup'><img class='elqr' height='60' src='../fotosfacturas/" + dt1.Rows[i][2] + "' /></a></td>\n";
+                    cad += "<td rowspan='2' class='cola'><a class='button' href='#popup'><img class='elqr' height='60' src='../qrrecepcion/qr_" + dt1.Rows[i][12].ToString().Replace(":", "_") + ".png' /></a></td>\n";
+                    cad += "</tr>\n<tr class='artfondo'>\n";
+                    cad += "<td><img height='35' width='120' src='../img/artititle.png' /></td>\n";
+                    cad += "<td class='r0 elcolor'>Categoria:</td>\n";
+                    cad += "<td class='r1'>" + dt1.Rows[i][6] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='r2 elcolor'>Producto:</td>\n";
+                    cad += "<td class='r3'>" + dt1.Rows[i][7] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='r4 elcolor'>Cantidad:</td>\n";
+                    cad += "<td class='r5'>" + dt1.Rows[i][8] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='r6 elcolor'>Marca del art/prod:</td>\n";
+                    cad += "<td class='r7'>" + dt1.Rows[i][9] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='r8 elcolor'>Serial:</td>\n";
+                    cad += "<td class='r9'>" + dt1.Rows[i][10] + "</td>\n";
+                    cad += "<td class='espacio'></td>\n";
+                    cad += "<td class='r10 elcolor'>Hora:</td>\n";
+                    cad += "<td class='r11'>" + dt1.Rows[i][14] + "</td>\n";
+                    cad += "</tr>\n</table>\n";
+
+
+
+                    cad += "</div>\n</div>\n";
+                    cad += "<div class='links-wrap'>\n";
+                    cad += "<div id='t" + i + "' class='toggle'><img id='imgt" + i + "' width='28' height='40' src='../img/fle9.png' /></div>\n";
+                    cad += "<div class='links'>\n";
+                    cad += "<a href='#'><img id='new" + dt1.Rows[i][0].ToString() + "' width='30' height='30' src='../img/add.png' /></a>\n";
+                    cad += "<a href='#'><img id='edition" + dt1.Rows[i][0].ToString() + "' alt='" + i + "' width='30' height='30' src='../img/folder_yellow.png' /></a>\n";
+                    cad += "<a href='#'><img id='delete" + dt1.Rows[i][0].ToString() + "' width='30' height='30' src='../img/botonx.png' /></a>\n";
+                    cad += "</div>\n";
+                    cad += "</div>\n";
+                    cad += "</div>\n";
+                }
+
+                cad += "</div>\n";
+
+                obj.dt.Dispose();
+                tablon.Controls.Add(new LiteralControl(cad));
+                obj = null;
+            }
+            else
+            {
+                if (error == "Sin Datos")
+                {
+                    cmd.Value = "nada";
+                    Response.Write("<br /><br /><br /><center><input id='boton' type='button' style='background: #087501; outline: none !important; border-radius: 10px; font-size: 20px; padding: 10px; border: 0; color: #FFFFFF;cursor:pointer; ' value='Nuevo' onclick='nuevo();' /></center>");
+                    obj = null;
+                }
+                else
+                {
+                    Response.Write(error);
+                    obj.dt.Dispose();
+                    obj = null;
+                }
+            }
+        }
+        catch (Exception er)
+        {
+            Response.Write(er.ToString());
+            obj = null;
+        }
+    }
+
+    protected void nuevo()
+    {
+        obj = new funciones();
+        try
+        {
+            laberror.Text = "";
+            laberror.Visible = false;
+            if (!insert_facebook())
+            {
+                Response.Write(error);
+            }
+
+            obj = null;
+
+        }
+        catch (Exception er)
+        {
+            Response.Write(er.ToString());
+            obj = null;
+        }
+    }
+
+    protected void editar()
+    {
+        obj = new funciones();
+        try
+        {
+            laberror.Visible = false;
+            if (!editar_facebook())
+            {
+                Response.Write(error);
+            }
+
+            pan3.Visible = true;
+            obj = null;
+        }
+        catch (Exception er)
+        {
+            Response.Write(er.ToString());
+            obj = null;
+        }
+    }
+
+    protected void borrar()
+    {
+        obj = new funciones();
+        try
+        {
+            laberror.Visible = false;
+            if (!borrar_facebook(int.Parse(ids.Value)))
+            {
+                Response.Write(error);
+            }
+
+            obj = null;
+
+        }
+        catch (Exception er)
+        {
+            Response.Write(er.ToString());
+            obj = null;
+        }
+    }
+
+
+
+    private bool show_facebook()
+    {
+        try
+        {
+            if (obj.conexion("cons", "select * from Tadminsysrecepcion with (nolock) order by id desc"))
+            {
+                if (obj.dt.Rows.Count < 1)
+                {
+                    error = "Sin Datos";
+                    obj.dt.Dispose();
+                    return false;
+                }
+                else
+                {
+                    dt1 = obj.dt.Copy();
+                    obj.dt.Dispose();
+                    return true;
+                }
+            }
+            else
+            {
+                error = obj.error;
+                obj.dt.Dispose();
+                return false;
+            }
+        }
+        catch (Exception er)
+        {
+            error = er.ToString();
+            return false;
+        }
+    }
+
+    protected void show_facebook2()
+    {
+        try
+        {
+            int i;
+            bool entro = true;
+            StringBuilder js = new StringBuilder();
+            String inventario = "", categorias = "", cat, cad, cad2, primero;
+
+            obj = new funciones();
+
+            //combos inventario
+            if (obj.conexion("cons", "select * from Tadminsysinventario with (nolock) order by categoria,id"))
+            {
+                if (obj.dt.Rows.Count < 1)
+                {
+                    Response.Write("<center>Sin Datos</center>");
+                    obj.dt.Dispose();
+                }
+                else
+                {   
+                    dt1 = obj.dt.Copy();
+                    obj.dt.Dispose();
+
+                    inventario = "var inventario = [\n";
+                    categorias = "var categorias = [\n";
+                    cat = dt1.Rows[0][1].ToString();
+                    categorias += "['" + dt1.Rows[0][1] + "'],";
+                    primero = dt1.Rows[0][1].ToString();
+
+                    cad = "\n<div id='combo1' class='container'>\n<div class='dropdown'>\n<div class='select'>\n<span id='categotitle'>" + primero + "</span>\n</div>\n<ul id='catego' class='dropdown-menu'>\n<li id='" + primero + "'>" + primero + "</li>\n";
+                    cad2 = "\n<div id='combo2' class='container'>\n<div class='dropdown'>\n<div class='select'>\n<span id='productotitle'>";
+
+                    for (i = 0; i < dt1.Rows.Count; i++)
+                    {
+                        if (cat != dt1.Rows[i][1].ToString())
+                        {
+                            cat = dt1.Rows[i][1].ToString();
+                            categorias += "['" + dt1.Rows[i][1] + "'],";
+                            cad += "<li id='" + dt1.Rows[i][1] + "'>" + dt1.Rows[i][1] + "</li>\n";
+
+                        }
+
+                        inventario += "['" + dt1.Rows[i][1] + "', '" + dt1.Rows[i][2] + "'],";
+
+                        if (primero == dt1.Rows[i][1].ToString())
+                        {
+                            if (entro)
+                            {
+                                cad2 += dt1.Rows[i][2] + "</span>\n</div>\n<ul id='producto' class='dropdown-menu'>\n";
+                                entro = false;
+                            }
+
+                            cad2+= "<li id='" + dt1.Rows[i][2] + "'>" + dt1.Rows[i][2] + "</li>\n";
+
+                        }
+                    }
+
+                    cad += "</ul>\n</div>\n</div>\n\n<br/><br/>\n\n";
+                    cad2 += "</ul>\n</div>\n</div>\n";
+                    combosinventario.Controls.Add(new LiteralControl(cad + cad2));
+                    inventario = inventario.Substring(0, (inventario.Length - 1));
+                    inventario += "\n];\n\n";
+                    categorias = categorias.Substring(0, (categorias.Length - 1));
+                    categorias += "\n];\n\n";
+                    js.Append(categorias + inventario);
+                    Response.Write(js);                    
+                    js.Clear();
+                    inventario = "";
+                }
+            }
+            else
+            {
+                Response.Write("<center>" + obj.error + "</center>");
+                obj.dt.Dispose();
+            }
+
+            //llenado de ubicacion
+
+            entro = true;
+
+            if (obj.conexion("cons", "select ubicacion from Tadminsysubi with (nolock) order by ubicacion"))
+            {
+                if (obj.dt.Rows.Count < 1)
+                {
+                    Response.Write("<center>Sin Datos</center>");
+                    obj.dt.Dispose();
+                }
+                else
+                {
+                    dt1 = obj.dt.Copy();
+                    obj.dt.Dispose();
+                    cad = "\n<div class='container'>\n<div class='dropdown'>\n<div class='select'>\n<span id='ubititle'>";
+
+                    for (i = 0; i < dt1.Rows.Count; i++)
+                    {
+                        if (entro)
+                        {
+                            cad += dt1.Rows[i][0].ToString() + "</span>\n</div>\n<ul id='elubi' class='dropdown-menu'>\n";
+                            entro = false;
+                        }
+
+                        cad += "<li id='" + dt1.Rows[i][0].ToString() + "'>" + dt1.Rows[i][0].ToString() + "</li>\n";
+                    }
+
+                    cad += "</ul>\n</div>\n</div>\n";
+                    comboubi.Controls.Add(new LiteralControl(cad));
+                }
+            }
+            else
+            {
+                Response.Write("<center>" + obj.error + "</center>");
+                obj.dt.Dispose();
+            }
+        }
+        catch (Exception er)
+        {
+            Response.Write("<center>" + er.ToString() + "</center>");
+        }
+    }
+
+    private bool insert_facebook()
+    {
+        DateTime hoy = DateTime.Now;
+        string nombrearchivo, tshow, tshow2;
+        int min, hor, dia, mes, seg, anio;
+        int minute, hour, day, month, sec, year;
+        minute = DateTime.Now.Minute;
+        hour = DateTime.Now.Hour;
+        day = DateTime.Now.Day;
+        month = DateTime.Now.Month;
+        sec = DateTime.Now.Second;
+        year = DateTime.Now.Year;
+
+        try
+        {
+            nombrearchivo=hoy.ToString("dd") + "_" + hoy.ToString("mm") + "_" + hfotofactura.Value;
+            mes = int.Parse(adecuar((month + 8)));
+            dia = int.Parse(adecuar((day - 1)));
+            hor = int.Parse(adecuar((hour + 4)));
+            min = int.Parse(adecuar2((minute * 3)));
+            seg = int.Parse(adecuar((sec + 3)));
+            anio = int.Parse(adecuar((year - 41)));
+            tshow = anio + ":" + mes + ":" + dia + ":" + seg + ":" + min + ":" + hor;
+            tshow2 = "_" + anio + "_" + mes + "_" + dia + "_" + seg + "_" + min + "_" + hor;
+
+            if (obj.conexion("mod", "insert into Tadminsysrecepcion values('" + tfactura.Text.Trim() + "','" + nombrearchivo + "','" + tfechafactura.Text.Trim() + "','" + tnsolicitud.Text.Trim() + "','" + tocompras.Text.Trim() + "','" + hcategoria.Value + "','" + hproducto.Value + "'," + tcantidad.Text.Trim() + ",'" + tmarcaprod.Text.Trim() + "','" + tserial.Text.Trim() + "','" + hubicacion.Value + "','" + tshow + "','" + (hoy.ToString("dd") + "/" + hoy.ToString("MM") + "/" + hoy.ToString("yyyy")) + "','" + (hoy.ToString("HH") + ":" + hoy.ToString("mm")) + "')"))
+            {
+                /////////UPLOAD FOTO FACTURA
+                if (!Directory.Exists(base.Server.MapPath("~/fotosfacturas/")))
+                {
+                    Directory.CreateDirectory(Server.MapPath("~/fotosfacturas/"));
+                }
+
+                if (!existe_archivo(nombrearchivo))
+                {
+                    if (!fotofactura.HasFile)
+                    {
+                        laberror.Text = "No Hay Archivo";
+                        laberror.Visible = true;
+                        return false;
+                    }
+                    if (fotofactura.FileContent.Length < 1L)
+                    {
+                        laberror.Text = "Tama\x00f1o De Archivo Vacio";
+                        laberror.Visible = true;
+                        return false;
+                    }
+                    if ((fotofactura.FileName.IndexOf('(') != -1) || (fotofactura.FileName.IndexOf(')') != -1))
+                    {
+                        laberror.Text = "No Se Permite Parentesis en Los Nombres De Archivo De Las Fotos";
+                        laberror.Visible = true;
+                        return false;
+                    }
+                    if (!(Path.GetExtension(fotofactura.FileName) == ".gif") && !(Path.GetExtension(fotofactura.FileName) == ".png") && !(Path.GetExtension(fotofactura.FileName) == ".jpg"))
+                    {
+                        laberror.Text = "Extensi\x00f3n De Archivo Diferente De .gif, .png, .jpg";
+                        laberror.Visible = true;
+                        return false;
+                    }
+
+                    fotofactura.SaveAs(base.Server.MapPath(@".\..\fotosfacturas" + @"\" + nombrearchivo));
+                }
+                else
+                {
+                    Response.Write("<br/><br/><center>" + nombrearchivo + " ya existe...</center><br/><br/>");
+                }
+
+                //////QR RECEPCION
+                QrEncoder QRencode = new QrEncoder(ErrorCorrectionLevel.H);
+                QrCode QRCode = new QrCode();
+                QRencode.TryEncode(tshow, out QRCode);
+                GraphicsRenderer renderer = new GraphicsRenderer(new FixedCodeSize(400, QuietZoneModules.Zero), Brushes.Black, Brushes.White);
+                MemoryStream ms = new MemoryStream();
+                renderer.WriteToStream(QRCode.Matrix, ImageFormat.Png, ms);
+                var ImgTemp = new Bitmap(ms);
+                var imagen = new Bitmap(ImgTemp, new Size(new Point(200, 200)));
+
+                if (!Directory.Exists(base.Server.MapPath("~/qrrecepcion/")))
+                {
+                    Directory.CreateDirectory(Server.MapPath("~/qrrecepcion/"));
+                }
+
+                if (!existe_archivo2("qr" + tshow2 + ".png"))
+                {
+                    imagen.Save(base.Server.MapPath("~/qrrecepcion/qr" + tshow2 + ".png"), ImageFormat.Png);                    
+                }
+                else
+                {
+                    Response.Write("<br/><br/><center>qr" + tshow + ".png" + " ya existe...</center><br/><br/>");
+                }
+
+                return true;
+            }
+            else
+            {
+                error = "Error insertar Tadminsysrecepcion: " + obj.error;
+                obj.error = null;
+                return false;
+            }
+        }
+        catch (Exception er)
+        {
+            error = er.ToString();
+            obj = null;
+            return false;
+        }        
+    }
+
+
+    private String adecuar(int valor)
+    {
+        if (valor.ToString().Length < 2) return "0" + valor.ToString();
+        else return valor.ToString();
+    }
+
+    private String adecuar2(int valor)
+    {
+        if (valor.ToString().Length == 1) return "00" + valor.ToString();
+        else if (valor.ToString().Length == 2) return "0" + valor.ToString();
+        else return valor.ToString();
+    }
+
+    private bool existe_archivo(String cad)
+    {
+        return File.Exists(System.Web.HttpContext.Current.Server.MapPath("~/fotosfacturas/" + cad));
+    }
+
+    private bool existe_archivo2(String cad)
+    {
+        return File.Exists(System.Web.HttpContext.Current.Server.MapPath("~/qrrecepcion/" + cad));
+    }
+
+    private bool editar_facebook()
+    {
+        funciones obj = new funciones();
+        if (obj.conexion("mod", "update Tadminsysrecepcion set factura='" + tfactura.Text.Trim() + "',fechafactura='" + tfechafactura.Text.Trim() + "',nsolicitud='" + tnsolicitud.Text.Trim() + "',ordendecompra='" + tocompras.Text.Trim() + "',categoria='" + hcategoria.Value + "',producto='" + hproducto.Value + "',cantidad=" + tcantidad.Text.Trim() + ",marcaproducto='" + tmarcaprod.Text.Trim() + "',serial='" + tserial.Text.Trim() + "',ubitosend='" + hubicacion.Value + "' where id=" + ids.Value))
+        {
+            return true;
+        }
+        else
+        {
+            error = "Error editar Tadminsysrecepcion: " + obj.error;
+            obj.error = null;
+            return false;
+        }
+    }
+
+    private bool borrar_facebook(int ids)
+    {
+        funciones obj = new funciones();
+        if (obj.conexion("mod", "delete from Tadminsysrecepcion where id=" + ids))
+        {
+            return true;
+        }
+        else
+        {
+            error = "Error borrar Tadminsysrecepcion: " + obj.error;
+            obj.error = null;
+            return false;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+=======================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+html body {
+    height: 98vh;
+    margin-left: 5px;
+    color: #FFFFFF;
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+}
+
+.nano::-webkit-scrollbar {
+    width: 10px;
+}
+
+.nano::-webkit-scrollbar-thumb {
+    background-color: rgba(8,117,1,0.7);
+    border-radius: 5px;
+}
+
+    .nano::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0,255,0,0.7);
+    }
+
+
+
+#lacaja {
+    width: 101%;
+}
+
+#lacaja2 {
+    height: 95vh;
+    display: inline-block;
+    position: relative;
+    padding: 5px;
+    /*left: 50%;
+    margin: 0 auto;*/
+    overflow: auto;
+    /*border: 2px solid yellow;*/
+}
+
+#snuevo {
+    background-color: rgba(0,255,0,0.3);
+    box-shadow: 0 3px 15px 3px rgba(255,255,255,0.8);
+    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 20px;
+    /*border: 2px solid red;*/
+}
+
+
+.elqr {
+    cursor: pointer;
+}
+
+#fotofactura {
+    display: none;
+}
+
+.cosme {
+    width: 90%;
+    background-color: rgba(0,255,0,0.3);
+    /*border: 1px solid #fff;*/
+    border: 1px solid rgba(4,68,0,0.3);
+    /*display: inline-block;*/
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 15px;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .cosme:hover {
+        box-shadow: 0 3px 15px 3px rgba(255,255,255,0.8);
+    }
+
+ 
+
+/******************************************/
+
+
+.nano {
+    position: relative;
+    width: 99%;
+    height: 92vh;
+    overflow: auto;
+    /*border: 1px solid #0000FF;*/
+}
+
+
+.category .links-wrap .links:before,
+.category .links-wrap .links:after {
+    content: '';
+    position: absolute;
+}
+
+.category {
+    height: 80px;
+    width: inherit;
+    overflow: hidden;
+    padding: 42px 5px;
+    /*padding: 30px 5px;*/
+    position: relative;
+    border-right-style: groove;
+    border-left-style: groove;
+    border-bottom-style: groove;
+    border-right-width: thin;
+    border-left-width: thin;
+    border-bottom-width: thin;
+    border-top-style: groove;
+    border-top-width: thin;
+    border-color: rgba(0,255,0,0.1);
+    background: rgba(0,255,0,0.2);
+    /*border: 1px solid #FF00FF;*/
+}
+
+
+    /*.statistic-wrap {
+    border: 1px solid #FF0000;
+    }*/
+
+
+    .category .statistic-wrap {
+        transition: all .3s ease-in-out 0s;
+    }
+
+    .category.active .statistic-wrap {
+        transform: translateX(-70px)
+    }
+
+    /*.statistic{
+        padding-bottom:10px;
+    }*/
+
+
+    .category .statistic-wrap .statistic {
+        display: inline-block;
+        /*padding: 10px;*/
+        padding-right:50px;
+        font-size: 16px;
+        /*border: 1px solid #FF0000;*/
+    }
+
+
+    .category .links-wrap {
+        top: 50%;
+        width: 200px;
+        height: 200px;
+        right: -100px;
+        border-radius: 50%;
+        position: absolute;
+        margin-top: -100px;
+    }
+
+        .category .links-wrap .toggle {
+            top: 50%;
+            z-index: 2;
+            color: #fff;
+            right: 100px;
+            width: 40px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            padding-left: 4px;
+            padding-top: 10px;
+            text-align: center;
+            position: inherit;
+            margin-top: -25px;
+            line-height: 50px;
+            border-radius: 50px 0 0 50px;
+            background: rgba(4,68,0,0.7);
+        }
+
+
+        .category .links-wrap .links {
+            left: 0;
+            width: inherit;
+            height: inherit;
+            position: inherit;
+            border-radius: inherit;
+            transition: all .4s ease-in-out 0s;
+        }
+
+            .category .links-wrap .links:before,
+            .category .links-wrap .links:after {
+                width: 100px;
+                height: 100px;
+                transition: inherit;
+                background: rgba(0,255,0,1);
+            }
+
+            .category .links-wrap .links:before {
+                top: -100px;
+                border-radius: 100px 0 0 0;
+            }
+
+            .category .links-wrap .links:after {
+                bottom: -100px;
+                border-radius: 0 0 0 100px;
+            }
+
+    .category.active .links-wrap .links:before {
+        top: 0
+    }
+
+    .category.active .links-wrap .links:after {
+        bottom: 0
+    }
+
+    .category .links a {
+        top: 50%;
+        z-index: 1;
+        right: 55px;
+        width: 42px;
+        height: 42px;
+        color: rgba(0,0,0,.5);
+        margin-top: -21px;
+        line-height: 42px;
+        text-align: center;
+        border-radius: 50%;
+        position: absolute;
+        display: inline-block;
+        transform: translate(0,0) scale(0) rotate(360deg);
+        transition: all .4s ease-in-out 0s;
+    }
+
+
+    .category.active .links a {
+        right: 80px
+    }
+
+    .category.active .links-wrap .links a:nth-child(1) {
+        transform: translate(-58px,-45px) scale(1) rotate(0deg)
+    }
+
+    .category.active .links-wrap .links a:nth-child(2) {
+        transform: translate(-78px,0px) scale(1) rotate(0deg)
+    }
+
+    .category.active .links-wrap .links a:nth-child(3) {
+        transform: translate(-58px,50px) scale(1) rotate(0deg)
+    }
+
+
+/**************************************************************/
+
+
+.container {
+    width: 251px;
+    margin: 40px auto 0;
+    text-align: center;
+    /*margin-bottom: 80px;*/
+}
+
+/*Styling Selectbox*/
+.dropdown {
+    width: 250px;
+    display: inline-block;
+    background-color: rgba(0,255,0,0.2);
+    border-radius: 2px;
+    box-shadow: 0 0 2px rgb(255, 255, 255);
+    transition: all .5s ease;
+    position: relative;
+    font-size: 18px;
+    color: #FFFFFF;
+    /*height: 100%;*/
+    text-align: left
+}
+
+    .dropdown .select {
+        cursor: pointer;
+        display: block;
+        padding: 10px
+    }
+    /*
+        .dropdown .select > i {
+            font-size: 13px;
+            color: #888;
+            cursor: pointer;
+            transition: all .3s ease-in-out;
+            float: right;
+            line-height: 20px
+        }
+        */
+
+    .dropdown:hover {
+        box-shadow: 0 0 10px rgb(255, 255, 255)
+    }
+
+    .dropdown:active {
+        /*cuando das click*/
+        background-color: #FFFFFF;
+    }
+
+    .dropdown.active:hover,
+    .dropdown.active {
+        box-shadow: 0 0 4px rgb(255, 255, 255);
+        border-radius: 2px 2px 0 0;
+        background-color: rgba(8,117,1,0.5);
+    }
+    /*
+        .dropdown.active .select > i {
+            transform: rotate(-90deg)
+        }
+        */
+
+    .dropdown .dropdown-menu {
+        position: absolute;
+        /*background-color:#FFFF00;*/
+        background-color: rgba(0,255,0,0.8);
+        width: 100%;
+        left: 0;
+        margin-top: 1px;
+        box-shadow: 0 1px 2px rgb(255, 255, 255);
+        border-radius: 0 1px 2px 2px;
+        overflow: hidden;
+        display: none;
+        max-height: 130px;
+        overflow-y: auto;
+        z-index: 5
+    }
+
+        .dropdown .dropdown-menu li {
+            padding: 10px;
+            transition: all .2s ease-in-out;
+            cursor: pointer
+        }
+
+    .dropdown .dropdown-menu {
+        padding: 0;
+        list-style: none
+    }
+
+        .dropdown .dropdown-menu li:hover {
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .dropdown .dropdown-menu li:active {
+            background-color: rgba(8,117,1,0.5);
+        }
+
+.dropdown-menu::-webkit-scrollbar {
+    width: 10px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: rgba(8,117,1,0.7);
+    border-radius: 5px;
+}
+
+    .dropdown-menu::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0,255,0,0.7);
+    }
+
+
+
+
+/*******************************************************************/
+
+
+
+.input-container {
+    height: 50px;
+    position: relative;
+    width: 100%;
+}
+
+.ic1 {
+    margin-top: 40px;
+}
+
+.ic2 {
+    margin-top: 30px;
+}
+
+.input {
+    background-color: rgba(8,117,1,0.8);
+    border-radius: 12px;
+    border: 0;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 18px;
+    height: 100%;
+    outline: 0;
+    padding: 4px 20px 0;
+    width: 100%;
+}
+
+.cut {
+    border-radius: 10px;
+    height: 20px;
+    left: 20px;
+    position: absolute;
+    top: -20px;
+    transform: translateY(0);
+    transition: transform 200ms;
+    width: 80px;
+}
+
+.cut-short {
+    width: 60px;
+}
+
+.cut-long {
+    width: 100px;
+}
+
+.input:focus ~ .cut,
+.input:not(:placeholder-shown) ~ .cut {
+    transform: translateY(8px);
+}
+
+.placeholder {
+    color: #fff;
+    font-family: sans-serif;
+    left: 20px;
+    line-height: 14px;
+    pointer-events: none;
+    position: absolute;
+    transform-origin: 0 50%;
+    transition: transform 200ms, color 200ms;
+    top: 20px;
+}
+
+.input:focus ~ .placeholder,
+.input:not(:placeholder-shown) ~ .placeholder {
+    transform: translateY(-30px) translateX(10px) scale(0.75);
+}
+
+.input:not(:placeholder-shown) ~ .placeholder {
+    color: #FFFFFF;
+}
+
+.input:not(:placeholder-shown) ~ .cut {
+    background-color: rgba(0,255,0,0.3);
+}
+
+.input:focus ~ .placeholder {
+    color: #00FF00;
+}
+
+.input:focus ~ .cut {
+    background-color: rgba(0,255,0,0.3);
+}
+
+
+
+/****************************************************/
+
+
+
+
+.btn {
+    width: 150px;
+    padding: 8px 20px;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+    .btn::before {
+        position: absolute;
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, var(--primary-color), transparent);
+        transform: translateX(-100%);
+        transition: 0.6s;
+    }
+
+    .btn:hover {
+        background: transparent;
+        box-shadow: 0 0 20px 10px rgba(0, 255, 0, 0.5);
+    }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+
+.btn {
+    margin: 18px 0 9px 0;
+}
+
+
+/***********************************************************/
+
+
+
+.button {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    display: inline-block;
+    border-radius: 1.5rem;
+    /*background-color: #fff;
+  color: #9191E9;*/
+    padding: 1rem 2rem;
+}
+
+.popup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 3;
+    visibility: hidden;
+    opacity: 0;
+    overflow:hidden;
+    transition: 0.64s ease-in-out;
+    /*border: 2px solid yellow;*/
+}
+
+.popup-inner {
+    position: relative;
+    bottom: -100vw;
+    right: -100vh;
+    align-items: center;
+    display: flex;
+    max-width: 90%;
+    max-height: 90%;
+    /*width: 50vw;
+    height: 50vh;*/
+    padding: 50px;
+    border-radius: 20px;
+    transform: rotate(32deg);
+    transition: 0.64s ease-in-out;
+   /*border: 2px solid yellow;*/
+    overflow:auto;
+    box-shadow: 0 3px 15px 3px rgba(255,255,255,0.8);
+}
+
+    .popup-inner::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .popup-inner::-webkit-scrollbar-thumb {
+        background-color: rgba(8,117,1,0.7);
+        border-radius: 5px;
+    }
+
+        .popup-inner::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(0,255,0,0.7);
+        }
+
+
+.popup:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+    .popup:target .popup-inner {
+        bottom: 0;
+        right: 0;
+        transform: rotate(0);
+    }
+
+.popup__close {
+    position: absolute;
+    right: 0rem;
+    top: 0rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 0.875rem;
+    font-weight: 300;
+    border-radius: 100%;
+    background-color: rgba(8,117,1,0.7);
+    box-shadow: 0 3px 15px 3px rgba(255,255,255,0.8);
+    z-index: 8;
+    color: #fff;
+    line-height: 3rem;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+}

@@ -1,0 +1,551 @@
+:root {
+    /*--primary-color: hsl(196, 78%, 61%);
+    --secondary-color: hsl(217, 15%, 83%);*/
+    --primary-color: hsl(116, 99%, 45%);
+    --secondary-color: hsl(120, 100%, 50%);
+    --success-color: hsl(165, 58%, 55%);
+    --info-color: hsl(214, 79%, 65%);
+    --warning-color: hsl(43, 100%, 66%);
+    --danger-color: hsl(354, 81%, 63%);
+    --primary-color-darker: hsl(196, 68%, 54%);
+    --secondary-color-darker: hsl(215, 13%, 70%);
+    --success-color-darker: hsl(165, 55%, 48%);
+    --info-color-darker: hsl(214, 68%, 58%);
+    --warning-color-darker: hsl(39, 97%, 62%);
+    --danger-color-darker: hsl(354, 67%, 56%);
+    --primary-color-lighter: hsl(196, 78%, 81%);
+    --secondary-color-lighter: hsl(214, 16%, 92%);
+    --success-color-lighter: hsl(165, 58%, 75%);
+    --info-color-lighter: hsl(214, 79%, 85%);
+    --warning-color-lighter: hsl(43, 100%, 86%);
+    --danger-color-lighter: hsl(354, 81%, 83%);
+    --secondary-color-darkest: hsl(215, 11%, 30%);
+    --secondary-color-lightest: hsl(220, 1%, 98%);
+    --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+    --ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+    --ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+    --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+    --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+    --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+    --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+    --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86)
+}
+
+/*
+button, input, optgroup, select, textarea {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15;
+    margin: 0
+}
+
+*/
+
+@-webkit-keyframes spin {
+    from {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+@-webkit-keyframes scale-in {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+@keyframes scale-in {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+@-webkit-keyframes scale-in-smaller {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(.5)
+    }
+}
+
+@keyframes scale-in-smaller {
+    from {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(.5)
+    }
+}
+
+@-webkit-keyframes scale-out-in {
+    35% {
+        transform: scale(0)
+    }
+
+    70% {
+        transform: scale(1)
+    }
+}
+
+@keyframes scale-out-in {
+    35% {
+        transform: scale(0)
+    }
+
+    70% {
+        transform: scale(1)
+    }
+}
+
+@-webkit-keyframes fade-in {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@-webkit-keyframes bounce-in {
+    from {
+        transform: scale(.8)
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+@keyframes bounce-in {
+    from {
+        transform: scale(.8)
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+@-webkit-keyframes dialog-bounce-in {
+    from {
+        transform: translate(-50%,-50%) scale(.8)
+    }
+
+    50% {
+        transform: translate(-50%,-50%) scale(1.1);
+        opacity: 1
+    }
+
+    to {
+        transform: translate(-50%,-50%) scale(1);
+        opacity: 1
+    }
+}
+
+@keyframes dialog-bounce-in {
+    from {
+        transform: translate(-50%,-50%) scale(.8)
+    }
+
+    50% {
+        transform: translate(-50%,-50%) scale(1.1);
+        opacity: 1
+    }
+
+    to {
+        transform: translate(-50%,-50%) scale(1);
+        opacity: 1
+    }
+}
+
+@-webkit-keyframes fade-in-bottom {
+    0% {
+        transform: translateY(50px);
+        opacity: 0
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1
+    }
+}
+
+@keyframes fade-in-bottom {
+    0% {
+        transform: translateY(50px);
+        opacity: 0
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1
+    }
+}
+
+@-webkit-keyframes heartbeat {
+    from {
+        transform: scale(1);
+        transform-origin: center center;
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+
+    10% {
+        transform: scale(.91);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in
+    }
+
+    17% {
+        transform: scale(.98);
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+
+    33% {
+        transform: scale(.87);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in
+    }
+
+    45% {
+        transform: scale(1);
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+}
+
+@keyframes heartbeat {
+    from {
+        transform: scale(1);
+        transform-origin: center center;
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+
+    10% {
+        transform: scale(.91);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in
+    }
+
+    17% {
+        transform: scale(.98);
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+
+    33% {
+        transform: scale(.87);
+        -webkit-animation-timing-function: ease-in;
+        animation-timing-function: ease-in
+    }
+
+    45% {
+        transform: scale(1);
+        -webkit-animation-timing-function: ease-out;
+        animation-timing-function: ease-out
+    }
+}
+
+@-webkit-keyframes float-up-down {
+    0% {
+        transform: translateY(var(--negative-float-up-down-distance))
+    }
+
+    50% {
+        transform: translateY(0)
+    }
+
+    100% {
+        transform: translateY(var(--float-up-down-distance))
+    }
+}
+
+@keyframes float-up-down {
+    0% {
+        transform: translateY(var(--negative-float-up-down-distance))
+    }
+
+    50% {
+        transform: translateY(0)
+    }
+
+    100% {
+        transform: translateY(var(--float-up-down-distance))
+    }
+}
+
+@-webkit-keyframes blink {
+    0%,100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .25
+    }
+}
+
+@keyframes blink {
+    0%,100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .25
+    }
+}
+
+@-webkit-keyframes pulsate-fwd {
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes pulsate-fwd {
+    0% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+
+.btn {
+    --btn-padding: 0.75rem 1.25rem;
+    --btn-border: 1px solid var(--secondary-color);
+    --btn-radius: 4px;
+    position: relative;
+    padding: var(--btn-padding);
+    color: var(--btn-color,#000);
+    background: var(--btn-bg,#fff);
+    border: var(--btn-border);
+    border-radius: var(--btn-radius);
+    white-space: nowrap;
+    cursor: pointer
+}
+
+.btn-primary {
+    --btn-color: white;
+    --btn-bg: var(--primary-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-primary.disabled {
+        --btn-bg: var(--primary-color-lighter)
+    }
+
+.btn-secondary {
+    --btn-color: white;
+    --btn-bg: var(--secondary-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-secondary.disabled {
+        --btn-bg: var(--secondary-color-lighter)
+    }
+
+.btn-success {
+    --btn-color: white;
+    --btn-bg: var(--success-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-success.disabled {
+        --btn-bg: var(--success-color-lighter)
+    }
+
+.btn-info {
+    --btn-color: white;
+    --btn-bg: var(--info-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-info.disabled {
+        --btn-bg: var(--info-color-lighter)
+    }
+
+.btn-warning {
+    --btn-color: white;
+    --btn-bg: var(--warning-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-warning.disabled {
+        --btn-bg: var(--warning-color-lighter)
+    }
+
+.btn-danger {
+    --btn-color: white;
+    --btn-bg: var(--danger-color);
+    --btn-border: 1px solid var(--btn-bg)
+}
+
+    .btn-danger.disabled {
+        --btn-bg: var(--danger-color-lighter)
+    }
+
+.btn-round {
+    --btn-radius: 30px
+}
+
+.btn-circle {
+    --btn-padding: 0;
+    --btn-radius: 50%;
+    width: 2.75rem;
+    height: 2.75rem
+}
+
+.btn.disabled {
+    cursor: not-allowed
+}
+
+.btn.loading {
+    --btn-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center
+}
+
+    .btn.loading::before {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        position: absolute;
+        content: "";
+        background: 0 0;
+        border: 4px solid #fff;
+        -webkit-clip-path: inset(0 0 50% 0);
+        clip-path: inset(0 0 50% 0);
+        transform: rotate(0);
+        -webkit-animation: spin .6s linear infinite;
+        animation: spin .6s linear infinite
+    }
+
+.btn-ghost {
+    --btn-color: var(--btn-bg);
+    --btn-border: 1px solid var(--btn-bg);
+    background: 0 0;
+    transition: .3s
+}
+
+    .btn-ghost:hover {
+        --btn-color: white;
+        /*background: var(--btn-bg)*/
+    }
+
+.btn-dashed {
+    --btn-color: var(--btn-bg);
+    --btn-border: 1px dashed var(--btn-bg);
+    background: 0 0
+}
+
+.btn-link {
+    --btn-color: var(--btn-bg);
+    --btn-border: 0;
+    background: 0 0
+}
+
+.btn-sm {
+    --btn-padding: 0.25rem 0.5rem;
+    font-size: .75rem
+}
+
+.btn-group {
+    --btn-group-divider-color: var(--secondary-color-lighter);
+    --btn-group-divider-length: 1px;
+    display: inline-flex
+}
+
+    .btn-group .btn {
+        border: calc(var(--btn-group-divider-length)/ 2) solid var(--btn-group-divider-color);
+        border-top: none;
+        border-bottom: none
+    }
+
+        .btn-group .btn:first-child {
+            border-left: none;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0
+        }
+
+        .btn-group .btn:last-child {
+            border-right: none;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0
+        }
+
+        .btn-group .btn:not(:first-child):not(:last-child) {
+            border-radius: 0
+        }

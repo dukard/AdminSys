@@ -1,0 +1,307 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="detalleartprod.aspx.cs" Inherits="aspx_detalleartprod" ValidateRequest="false" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <style>
+        
+    body {        
+        font-family: arial, sans-serif;
+        /*color:#FFFFFF;
+        font-size:medium;*/
+    }
+
+    #icoimp{
+        cursor:pointer;
+    }
+
+    .codigos{
+       cursor:pointer;
+       width:150px;
+       height:150px;
+    }
+    
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    /*background-color: rgba(8,117,1,0.7);*/
+    background-color: rgba(0,255,0,0.4);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(0,255,0,0.7);
+    }
+
+
+    </style>
+    <title></title>
+      <script type="text/javascript" src="../js/jquery-3.6.0.js"></script>
+  <script type="text/javascript">
+      var x, contador, html_code1 = "";
+      x = $(document);
+      x.ready(def_eventos);
+
+      function def_eventos() {          
+          otravez();
+          $("#gv").attr("style", "border-collapse:collapse;");
+          $("[id^='gv_nek0']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:40px;");
+          $("[id^='gv_nek1']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:70px;");
+          $("[id^='gv_nek2']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+          $("[id^='gv_nek3']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:250px;");
+          $("[id^='gv_nek4']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:300px;");
+          $("[id^='gv_nek5']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:80px;");
+          $("[id^='gv_nek6']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:250px;");
+          $("[id^='gv_nek7']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:250px;");
+          $("[id^='gv_nek8']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+         
+          //$("#larow").attr("style", "font-size:18px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#00FF00;color:#FFFFFF");
+          //$("#encab0").attr("style", "font-size:18px;background-color:#FFFFFF;color:#FFFFFF");
+          $("#encab0").attr("style", "font-size:18px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#00FF00;color:#FFFFFF");
+          $("[class^='hor']").attr("style", "font-size:18px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;color:#004f0d;");
+          $("[class^='hor']").hover(estilo1, estilo2);
+          $("#pan1").attr("width", (((screen.width) * 95) / 100));
+          $("#pan1").attr("height", ((screen.height * 80) / 100));
+          $("#icoimp").click(mandarimprimir);
+
+          $("#ventana2").attr("width", (((screen.width) * 80) / 100));
+          $("#ventana2").attr("height", ((screen.height * 67) / 100));
+          ///////$("#ventana2").css({ 'border': 'solid 1px rgba(255,255,255,0.5)', 'border-radius': '5px', 'box-shadow': '0 5px 15px 5px rgba(255,255,255,0.5)' });
+          //////$("#ventana2").attr("src", pagina);
+          $("#ventana2").hide();
+
+          //html_code1 += "<table width='100%' style='border: 1px solid white;' border='1'><tr>";
+          html_code1 += "<table width='100%' border='0'><tr>";
+          html_code1 += "<td colspan='4' align='center'><font color='white'>NÚMERO DE QRs:&nbsp;<span id='labcontador'></span>";
+          html_code1 += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>";
+          html_code1 += "<img id='limpiada' style='cursor:pointer;' width='50' height='50' src='../img/clear.png' alt=''/></td></tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f1c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f1c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f1c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f1c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f2c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f2c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f2c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f2c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f3c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f3c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f3c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f3c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f4c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f4c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f4c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f4c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f5c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f5c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f5c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f5c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr><tr>";
+          html_code1 += "<td width='25%' align='center'><img id='f6c1' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f6c2' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f6c3' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "<td width='25%' align='center'><img id='f6c4' class='codigos' src='../qrarticulo/noimage.png' alt=''/></td>";
+          html_code1 += "</tr></table>";
+
+          $("#pan2").append(html_code1);
+          $("#pan2").hide();
+
+          $(document).on("click", "#limpiada", function () {              
+              contador = 0;
+              $("#labcontador").text((arreglo.length - contador));
+              alert((arreglo.length - contador));
+          });
+                    
+          $(".codigos").click(function () {
+              var arreglo, elid;
+
+              arreglo = $("#losseriales").val().split(",");
+              if (contador >= arreglo.length) return;
+
+              //$("#" + elid).attr("src", "../qrarticulo/qrjolly.png");
+              $(this).attr("src", "../qrarticulo/qr" + arreglo[contador] + ".png");              
+              contador++;
+              $("#labcontador").text((arreglo.length - contador));
+          });
+
+      }
+
+      function mandarimprimir() {
+          var t = 0,j=0, seriales = "";
+
+          $("#gv tr").each(function () {
+              if (t > 0) {
+                  if (($.trim($("input[type='checkbox'][id=fila" + t + "]:checked", "#form1").val()) != "") && ($.trim($(this).children(":eq(7)").text()) != "")) {
+                      seriales += $.trim($(this).children(":eq(7)").text()) + ",";
+                      j++;
+                  }
+              }
+
+              t++;
+          });
+
+          if (seriales != "") {
+              seriales = seriales.substr(0, (seriales.length - 1));
+              $("#losseriales").val(seriales);
+          }
+
+          contador = 0;
+          $("#gv").hide();
+          $("#pan2").show();
+          $("#labcontador").text(j);
+          
+
+          //INTENTO 1
+          /**************************************************
+          if (seriales != "") {
+              arreglo = seriales.split(",");
+
+              t = 0;
+              for (o = 1; o < arreglo.length; o++) {
+                  
+                  if (t > 3) {
+                      html_code1 += "</tr><tr><td width='25%' align='center'><img src='../qrarticulo/qr" + arreglo[(o-1)] + ".png' alt=''/></td>";
+                      t = 0;
+                  }
+                  else {
+                      html_code1 += "<td width='25%' align='center'><img src='../qrarticulo/qr" + arreglo[(o-1)] + ".png' alt=''/></td>";
+                  }
+
+                  t++;
+              }
+
+              while (t < 4) {
+                  html_code1 += "<td width='25%' align='center'></td>";
+                  t++;
+              }
+
+
+              html_code1 += "</tr></table>";
+              //alert(html_code1);
+              $("#gv").hide();
+              $("#ventana2").show();
+              $("#pan2").append(html_code1);
+              ///////$("#cmd").val("htmltopdf");
+              ///////$("#codigo").val(html_code1);
+              ///////document.forms[0].submit();
+          }
+          **********************************************************************/          
+
+          //INTENTO 1
+          /**************************************************$("#gv tr").each(function () {
+              if (t > 0) {
+                  ids = $.trim($(this).children(":eq(0)").text());
+
+                  //alert($.trim($("input[type='checkbox'][id=fila" + t + "]:checked", "#form1").val()) + " - " + $.trim($(this).children(":eq(7)").text()));
+                  //alert(get_hostname($(location).attr('href')));              
+
+
+                  if (($.trim($("input[type='checkbox'][id=fila" + t + "]:checked", "#form1").val()) != "") && ($.trim($(this).children(":eq(7)").text()) != "")) {
+                      seriales += $.trim($(this).children(":eq(7)").text()) + ",";
+                      o++;
+                      j = (o % 4);                      
+
+                      if (j == 0) {
+                          html_code1 += "<td width='50%'><img src='../qrarticulo/qr" + $.trim($(this).children(":eq(7)").text()) + ".png' alt=''/></td></tr><tr>";
+                          /////html_code1 += "<td width='50%' align='center'><img src='" + get_hostname($(location).attr('href')) + "/qrarticulo/qr" + $.trim($(this).children(":eq(7)").text()) + ".png' alt=''/></td></tr><tr>";
+                      }
+                      else {
+                          html_code1 += "<td width='50%'><img src='../qrarticulo/qr" + $.trim($(this).children(":eq(7)").text()) + ".png' alt=''/></td>";
+                          /////html_code1 += "<td width='50%' align='center'><img src='" + get_hostname($(location).attr('href')) + "/qrarticulo/qr" + $.trim($(this).children(":eq(7)").text()) + ".png' alt=''/></td>";
+                      }
+                  }                  
+              }
+
+              t++;
+          });
+
+          if (j != 0) html_code1 += "<td width='50%'></td>";
+
+          html_code1 += "</tr></table>";
+
+          if (seriales != "") {
+              //alert(seriales + "\n\n" + html_code1);
+              $("#gv").hide();
+              //$("#ventana2").show();
+              $("#pan2").append(html_code1);
+              ///////$("#cmd").val("htmltopdf");
+              ///////$("#codigo").val(html_code1);
+              ///////document.forms[0].submit();
+          }**********************************************************************/
+      }
+
+      function get_hostname(url) {
+          var m = url.match(/^http:\/\/[^/]+/);
+          return m ? m[0] : null;
+      }
+
+      function otravez() {
+          var i;
+
+          i = 0;
+          $("#gv tr").each(function () {
+              if (i > 0) {
+                  $(this).attr("id", $.trim($(this).children(":eq(0)").text()) + "_" + i);
+                  $(this).attr("class", "hor" + i);
+                  $(this).children(":first").attr("id", "ver" + i);
+                  $(this).append("<td style='overflow:hidden;width:30px;'><input type='checkbox' id='fila" + i + "' name='fila" + i + "' value='fila" + i + "'></td>");
+              }
+              else {
+                  $(this).attr("id", "encab0");
+                  $(this).append("<th align='left' style='width:30px;' scope='col'><img id='icoimp' width='35' height='35' src='../img/impresora.png' /></th>");
+              }
+              i++;
+          }
+          );
+      }
+
+
+      function estilo1() {
+          $("#" + $(this).attr("id")).attr("style", "font-size:18px;font-weight: bold;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#bbf7c5;cursor:pointer;");
+      }
+
+      function estilo2() {
+          $("#" + $(this).attr("id")).attr("style", "font-size:18px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;cursor:default;color:#004f0d;");
+      }
+
+
+      
+  </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:HiddenField ID="cmd" runat="server" />
+        <asp:HiddenField ID="codigo" runat="server" />
+        <asp:HiddenField ID="idrecepcion" runat="server" />
+        <asp:HiddenField ID="losseriales" runat="server" />
+            <!--
+            <table border="1" cellspacing="1" id="latabla" style="border-collapse: collapse;">
+                <tr id="larow">
+                    <th align="left" width="45">Id</th>
+                    <th align="left" width="75">Iduser</th>
+                    <th align="left" width="105">Idrecepcion</th>
+                    <th align="left" width="255">Categoria</th>
+                    <th align="left" width="305">Producto</th>
+                    <th align="left" width="85">Cantidad</th>
+                    <th align="left" width="305">Marca/Producto</th>
+                    <th align="left" width="255">Serial</th>
+                    <th align="left" width="255">QR</th>
+                </tr>
+            </table>
+            -->
+           <asp:Panel ID="pan1" runat="server">                 
+                 <asp:GridView ID="gv" runat="server" style="border: 2px solid yellow;" GridLines="None" onrowdatabound="data_enlace"></asp:GridView>
+                 <asp:Panel ID="pan2" runat="server">
+                     <iframe id="ventana2" src="" scrolling="no" frameborder="0"></iframe>
+                 </asp:Panel>
+           </asp:Panel>
+       
+    </form>
+</body>
+</html>
